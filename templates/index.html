@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personality Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Personality Predictor</h1>
+      <p>Enter the details below and submit to predict <strong>Introvert</strong> vs <strong>Extrovert</strong>.</p>
+    </header>
+
+    <form method="POST" class="card">
+      <div class="grid">
+        <label>
+          <span>Time spent alone</span>
+          <input type="number" step="any" name="Time_spent_Alone" value="{{ values.get('Time_spent_Alone','') }}" placeholder="e.g., 3">
+        </label>
+
+        <label>
+          <span>Stage fear</span>
+          <select name="Stage_fear">
+            <option value="No" {{ 'selected' if values.get('Stage_fear','No')=='No' else '' }}>No</option>
+            <option value="Yes" {{ 'selected' if values.get('Stage_fear')=='Yes' else '' }}>Yes</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Social event attendance</span>
+          <input type="number" step="any" name="Social_event_attendance" value="{{ values.get('Social_event_attendance','') }}" placeholder="e.g., 5">
+        </label>
+
+        <label>
+          <span>Going outside</span>
+          <input type="number" step="any" name="Going_outside" value="{{ values.get('Going_outside','') }}" placeholder="e.g., 4">
+        </label>
+
+        <label>
+          <span>Drained after socializing</span>
+          <select name="Drained_after_socializing">
+            <option value="No" {{ 'selected' if values.get('Drained_after_socializing','No')=='No' else '' }}>No</option>
+            <option value="Yes" {{ 'selected' if values.get('Drained_after_socializing')=='Yes' else '' }}>Yes</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Friends circle size</span>
+          <input type="number" step="any" name="Friends_circle_size" value="{{ values.get('Friends_circle_size','') }}" placeholder="e.g., 8">
+        </label>
+
+        <label>
+          <span>Post frequency</span>
+          <input type="number" step="any" name="Post_frequency" value="{{ values.get('Post_frequency','') }}" placeholder="e.g., 2">
+        </label>
+      </div>
+
+      <button type="submit" class="btn">Predict</button>
+    </form>
+
+    {% if pred_value is not none %}
+    <section class="result card">
+      <h2>Result</h2>
+      <p class="pill">Prediction: <strong>{{ pred_value }}</strong></p>
+    </section>
+    {% endif %}
+
+    <footer>
+      
+    </footer>
+  </div>
+</body>
+</html>
